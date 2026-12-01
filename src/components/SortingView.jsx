@@ -4,7 +4,7 @@ import { SORT_ALGORITHMS } from '../algorithms/sorting'
 import { generateArray, shuffle } from '../algorithms/sorting/arrayGenerators'
 import { usePlayer } from '../hooks/usePlayer'
 import BarsStage from './BarsStage'
-import { Badge, NeonButton, Panel, PanelHeader, RangeControl, StatCard, StatusBar } from './ui'
+import { Badge, NeonButton, Panel, PanelHeader, RangeControl, StatCard } from './ui'
 
 const SIZE_MIN = 8
 const SIZE_MAX = 40
@@ -45,10 +45,7 @@ export default function SortingView({ algorithm }) {
 
         <BarsStage array={frame.array} states={frame.states} />
 
-        <div className="mt-3 space-y-3">
-          <StatusBar text={frame.description} />
-
-          <div className="flex items-center gap-3">
+        <div className="mt-3 flex items-center gap-3">
             <span className="whitespace-nowrap font-mono text-xs tabular-nums text-slate-500">
               Кадр {player.index + 1} / {player.total}
             </span>
@@ -59,7 +56,6 @@ export default function SortingView({ algorithm }) {
               value={player.index}
               onChange={(event) => player.seek(Number(event.target.value))}
             />
-          </div>
         </div>
       </Panel>
 

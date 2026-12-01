@@ -108,11 +108,3 @@ export function RangeControl({ label, value, min, max, step = 1, display, onChan
     </div>
   )
 }
-
-export function StatusBar({ text }) {
-  return (
-    <div className="flex min-h-[44px] items-center rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2">
-      <span className="font-mono text-xs leading-relaxed text-slate-300 sm:text-[13px]">{text}</span>
-    </div>
-  )
-}

@@ -23,7 +23,7 @@ import { TRAVERSALS } from '../algorithms/tree/traversal'
 import { usePlayer } from '../hooks/usePlayer'
 import OutputStrip from './OutputStrip'
 import TreeStage, { TreeLegend } from './TreeStage'
-import { Badge, NeonButton, Panel, PanelHeader, RangeControl, StatusBar, cx } from './ui'
+import { Badge, NeonButton, Panel, PanelHeader, RangeControl, cx } from './ui'
 
 const PRESETS = [
   { id: 'balanced', label: 'Сбалансированное', build: presetBalanced },
@@ -128,24 +128,20 @@ export default function TreeView({ mode }) {
             onNodeClick={handleNodeClick}
           />
 
-          <div className="mt-3 space-y-3">
-            <StatusBar text={frame.description} />
-
-            <div className="flex items-center gap-3">
-              <span className="whitespace-nowrap font-mono text-xs tabular-nums text-slate-500">
-                Кадр {player.index + 1} / {player.total}
-              </span>
-              <input
-                type="range"
-                min={0}
-                max={player.last}
-                value={player.index}
-                onChange={(event) => player.seek(Number(event.target.value))}
-              />
-            </div>
-
-            <TreeLegend />
+          <div className="mt-3 flex items-center gap-3">
+            <span className="whitespace-nowrap font-mono text-xs tabular-nums text-slate-500">
+              Кадр {player.index + 1} / {player.total}
+            </span>
+            <input
+              type="range"
+              min={0}
+              max={player.last}
+              value={player.index}
+              onChange={(event) => player.seek(Number(event.target.value))}
+            />
           </div>
+
+          <TreeLegend />
         </Panel>
 
         <div className="space-y-5">
