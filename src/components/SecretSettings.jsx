@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
+import appearance from '../appearance.json'
 
 /**
  * Скрытая панель настроек: меняет акцентный цвет и скругление элементов.
- * Значения хранятся в CSS-переменных (--accent-rgb, --radius) и подхватываются
- * всем интерфейсом мгновенно, без пересборки проекта.
+ * Значения применяются через CSS-переменные (--accent-rgb, --radius) мгновенно.
+ * Кнопка «Сохранить и запушить» коммитит src/appearance.json в GitHub,
+ * после чего Netlify пересобирает сайт — и оформление становится общим.
  */
 
 const ACCENTS = [
@@ -19,7 +21,15 @@ const RADIUS_MIN = 0
 const RADIUS_MAX = 24
 
 const STORAGE_KEY = 'algsort-appearance'
-const DEFAULTS = { rgb: ACCENTS[0].rgb, radius: 12 }
+const TOKEN_KEY = 'algsort-gh-token'
+
+const DEFAULTS = { rgb: appearance.rgb, radius: appearance.radius }
+
+// Параметры репозитория, куда сохраняется оформление
+const OWNER = 'Aleksey6060'
+const REPO = 'algsort'
+const BRANCH = 'main'
+const FILE_PATH = 'src/appearance.json'
 
 function loadSettings() {
   try {
@@ -35,9 +45,76 @@ function loadSettings() {
   }
 }
 
+function loadToken() {
+  try {
+    return localStorage.getItem(TOKEN_KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+// Кодируем строку в base64 (с поддержкой кириллицы)
+function toBase64(text) {
+  const bytes = new TextEncoder().encode(text)
+  let binary = ''
+  bytes.forEach((byte) => {
+    binary += String.fromCharCode(byte)
+  })
+  return btoa(binary)
+}
+
+async function githubRequest(url, token, options = {}) {
+  const response = await fetch(url, {
+    ...options,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      ...options.headers,
+    },
+  })
+  return response
+}
+
+async function pushAppearance(token, message, settings) {
+  const baseUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`
+
+  // Узнаём sha текущей версии файла (нужен для обновления)
+  const readResponse = await githubRequest(`${baseUrl}?ref=${BRANCH}`, token)
+  let sha = null
+  if (readResponse.status === 200) {
+    const data = await readResponse.json()
+    sha = data.sha
+  } else if (readResponse.status !== 404) {
+    const detail = await readResponse.json().catch(() => ({}))
+    throw new Error(`Не удалось прочитать файл (${readResponse.status})${detail.message ? `: ${detail.message}` : ''}`)
+  }
+
+  const body = {
+    message,
+    content: toBase64(`${JSON.stringify(settings, null, 2)}\n`),
+    branch: BRANCH,
+  }
+  if (sha) body.sha = sha
+
+  const writeResponse = await githubRequest(baseUrl, token, {
+    method: 'PUT',
+    body: JSON.stringify(body),
+  })
+
+  if (!writeResponse.ok) {
+    const detail = await writeResponse.json().catch(() => ({}))
+    throw new Error(`GitHub отклонил запрос (${writeResponse.status})${detail.message ? `: ${detail.message}` : ''}`)
+  }
+}
+
 export default function SecretSettings() {
   const [open, setOpen] = useState(false)
   const [settings, setSettings] = useState(loadSettings)
+  const [token, setToken] = useState(loadToken)
+  const [message, setMessage] = useState('Обновить оформление')
+  const [status, setStatus] = useState(null)
+  const [busy, setBusy] = useState(false)
 
   // Применяем настройки ко всему интерфейсу через CSS-переменные
   useEffect(() => {
@@ -51,6 +128,33 @@ export default function SecretSettings() {
     }
   }, [settings])
 
+  // Токен храним только в браузере пользователя, в сборку он не попадает
+  useEffect(() => {
+    try {
+      if (token) localStorage.setItem(TOKEN_KEY, token)
+      else localStorage.removeItem(TOKEN_KEY)
+    } catch {
+      // игнорируем недоступность localStorage
+    }
+  }, [token])
+
+  const handlePublish = async () => {
+    if (!token.trim()) {
+      setStatus({ tone: 'error', text: 'Сначала вставьте токен GitHub' })
+      return
+    }
+    setBusy(true)
+    setStatus({ tone: 'info', text: 'Отправляем изменения в GitHub…' })
+    try {
+      await pushAppearance(token.trim(), message.trim() || 'Обновить оформление', settings)
+      setStatus({ tone: 'ok', text: 'Готово! Netlify пересоберёт сайт через ~1 минуту.' })
+    } catch (error) {
+      setStatus({ tone: 'error', text: error.message })
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
     <>
       <button
@@ -63,7 +167,7 @@ export default function SecretSettings() {
       </button>
 
       {open && (
-        <div className="fixed bottom-16 left-4 z-40 w-[280px] rounded-xl border border-slate-800 bg-slate-900/95 p-4 shadow-2xl backdrop-blur">
+        <div className="fixed bottom-16 left-4 z-40 max-h-[80vh] w-[300px] overflow-y-auto rounded-xl border border-slate-800 bg-slate-900/95 p-4 shadow-2xl backdrop-blur">
           <div className="mb-4">
             <h2 className="text-sm font-semibold text-slate-100">Настройки</h2>
             <p className="mt-0.5 text-[11px] text-slate-500">Специально для Александра Львовича</p>
@@ -116,6 +220,55 @@ export default function SecretSettings() {
             >
               Сбросить
             </button>
+
+            <div className="border-t border-slate-800 pt-4">
+              <p className="mb-2 text-xs text-slate-400">Сохранить на сайт</p>
+
+              <input
+                type="password"
+                value={token}
+                autoComplete="off"
+                placeholder="Токен GitHub (вводится один раз)"
+                onChange={(event) => setToken(event.target.value)}
+                className="mb-2 w-full rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-2 text-xs text-slate-200 placeholder:text-slate-600 focus:border-slate-500 focus:outline-none"
+              />
+
+              <input
+                type="text"
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
+                placeholder="Комментарий к коммиту"
+                className="mb-2 w-full rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-2 text-xs text-slate-200 placeholder:text-slate-600 focus:border-slate-500 focus:outline-none"
+              />
+
+              <button
+                type="button"
+                disabled={busy}
+                onClick={handlePublish}
+                className="w-full rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-3 py-2 text-xs font-medium text-emerald-200 transition-colors hover:bg-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {busy ? 'Отправляем…' : 'Сохранить и запушить'}
+              </button>
+
+              {status && (
+                <p
+                  className={
+                    status.tone === 'error'
+                      ? 'mt-2 text-[11px] text-rose-400'
+                      : status.tone === 'ok'
+                        ? 'mt-2 text-[11px] text-emerald-400'
+                        : 'mt-2 text-[11px] text-slate-400'
+                  }
+                >
+                  {status.text}
+                </p>
+              )}
+
+              <p className="mt-2 text-[10px] leading-relaxed text-slate-600">
+                Токен хранится только в этом браузере. Нужен доступ «Contents: Read and write»
+                к репозиторию {OWNER}/{REPO}.
+              </p>
+            </div>
           </div>
         </div>
       )}
