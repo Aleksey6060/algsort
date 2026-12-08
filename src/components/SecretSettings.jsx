@@ -17,6 +17,9 @@ const TOKEN_KEY = 'algsort-gh-token'
 
 const DEFAULTS = { rgb: appearance.rgb, radius: appearance.radius }
 
+// Исходное оформление (то, что было до любых сохранений) — для кнопки «Сбросить»
+const ORIGINAL = { rgb: '34 211 238', radius: 12 }
+
 // Параметры репозитория, куда сохраняется оформление
 const OWNER = 'Aleksey6060'
 const REPO = 'algsort'
@@ -209,7 +212,7 @@ export default function SecretSettings() {
 
             <button
               type="button"
-              onClick={() => setSettings(DEFAULTS)}
+              onClick={() => setSettings(ORIGINAL)}
               className="w-full rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-2 text-xs font-medium text-slate-300 transition-colors hover:border-slate-600 hover:bg-slate-700/60"
             >
               Сбросить
