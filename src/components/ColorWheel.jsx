@@ -48,7 +48,7 @@ function rgbTripletToHsv(rgb) {
   return { hue, sat }
 }
 
-export default function ColorWheel({ value, onChange, size = 176 }) {
+export default function ColorWheel({ value, onChange, size = 140 }) {
   const ref = useRef(null)
   const draggingRef = useRef(false)
 

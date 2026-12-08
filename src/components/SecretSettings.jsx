@@ -256,11 +256,6 @@ export default function SecretSettings() {
                   {status.text}
                 </p>
               )}
-
-              <p className="mt-2 text-[10px] leading-relaxed text-slate-600">
-                Токен хранится только в этом браузере. Нужен доступ «Contents: Read and write»
-                к репозиторию {OWNER}/{REPO}.
-              </p>
             </div>
           </div>
         </div>
