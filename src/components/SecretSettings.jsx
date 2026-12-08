@@ -8,15 +8,6 @@ import appearance from '../appearance.json'
  * после чего Netlify пересобирает сайт — и оформление становится общим.
  */
 
-const ACCENTS = [
-  { label: 'Циан', rgb: '34 211 238' },
-  { label: 'Изумруд', rgb: '52 211 153' },
-  { label: 'Фуксия', rgb: '217 70 239' },
-  { label: 'Янтарь', rgb: '251 191 36' },
-  { label: 'Фиолетовый', rgb: '167 139 250' },
-  { label: 'Роза', rgb: '251 113 133' },
-]
-
 const RADIUS_MIN = 0
 const RADIUS_MAX = 24
 
@@ -61,6 +52,23 @@ function toBase64(text) {
     binary += String.fromCharCode(byte)
   })
   return btoa(binary)
+}
+
+// «34 211 238» → «#22d3ee»
+function rgbTripletToHex(rgb) {
+  const [r, g, b] = rgb.trim().split(/\s+/).map(Number)
+  return `#${[r, g, b]
+    .map((value) => Math.max(0, Math.min(255, value)).toString(16).padStart(2, '0'))
+    .join('')}`
+}
+
+// «#22d3ee» → «34 211 238»
+function hexToRgbTriplet(hex) {
+  const clean = hex.replace('#', '')
+  const r = parseInt(clean.slice(0, 2), 16)
+  const g = parseInt(clean.slice(2, 4), 16)
+  const b = parseInt(clean.slice(4, 6), 16)
+  return `${r} ${g} ${b}`
 }
 
 async function githubRequest(url, token, options = {}) {
@@ -178,24 +186,19 @@ export default function SecretSettings() {
           <div className="space-y-4">
             <div>
               <p className="mb-2 text-xs text-slate-400">Цвет кнопок</p>
-              <div className="flex flex-wrap gap-2">
-                {ACCENTS.map((accent) => {
-                  const active = settings.rgb === accent.rgb
-                  return (
-                    <button
-                      key={accent.label}
-                      type="button"
-                      title={accent.label}
-                      aria-label={accent.label}
-                      onClick={() => setSettings((prev) => ({ ...prev, rgb: accent.rgb }))}
-                      className="h-7 w-7 rounded-full border transition-transform hover:scale-110"
-                      style={{
-                        backgroundColor: `rgb(${accent.rgb} / 0.85)`,
-                        borderColor: active ? '#e2e8f0' : 'transparent',
-                      }}
-                    />
-                  )
-                })}
+              <div className="flex items-center gap-3">
+                <input
+                  type="color"
+                  aria-label="Цвет кнопок"
+                  value={rgbTripletToHex(settings.rgb)}
+                  onChange={(event) =>
+                    setSettings((prev) => ({ ...prev, rgb: hexToRgbTriplet(event.target.value) }))
+                  }
+                  className="accent-picker"
+                />
+                <span className="font-mono text-xs uppercase text-slate-400">
+                  {rgbTripletToHex(settings.rgb)}
+                </span>
               </div>
             </div>
 

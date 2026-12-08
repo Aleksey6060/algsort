@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import SecretSettings from './components/SecretSettings'
-import Sidebar, { AppHeader } from './components/Sidebar'
+import Sidebar from './components/Sidebar'
 import SortingView from './components/SortingView'
 import TreeView from './components/TreeView'
 
@@ -12,7 +12,6 @@ export default function App() {
 
   return (
     <div className="app-bg min-h-screen">
-      <AppHeader />
       <div className="mx-auto flex max-w-[1500px] flex-col gap-5 px-4 py-5 sm:px-6 lg:flex-row lg:items-start">
         <Sidebar active={tab} onChange={setTab} />
         <main className="min-w-0 flex-1 pb-8">

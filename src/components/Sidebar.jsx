@@ -8,23 +8,12 @@ export const TABS = [
   { id: 'bfs', group: 'Дерево', label: 'Обход в ширину' },
 ]
 
-export function AppHeader() {
-  return (
-    <header className="sticky top-0 z-20 border-b border-slate-800/70 bg-slate-950/80 backdrop-blur">
-      <div className="mx-auto max-w-[1500px] px-4 py-3 sm:px-6">
-        <h1 className="text-base font-semibold text-slate-100 sm:text-lg">Визуализация алгоритмов</h1>
-        <p className="text-xs text-slate-400">Сортировки и обходы бинарного дерева поиска</p>
-      </div>
-    </header>
-  )
-}
-
 export default function Sidebar({ active, onChange }) {
   const groups = ['Сортировка', 'Дерево']
 
   return (
     <nav className="lg:w-56 lg:shrink-0">
-      <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-2 backdrop-blur lg:sticky lg:top-20">
+      <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-2 backdrop-blur lg:sticky lg:top-5">
         <div className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
           {groups.map((group, groupIndex) => (
             <div key={group} className="contents lg:block">
