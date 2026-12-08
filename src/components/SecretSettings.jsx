@@ -57,13 +57,13 @@ export default function SecretSettings() {
         type="button"
         aria-label="Настройки"
         onClick={() => setOpen((value) => !value)}
-        className="fixed bottom-4 right-4 z-40 flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 bg-slate-900/85 text-sm font-semibold text-slate-400 backdrop-blur transition-colors hover:border-slate-500 hover:text-slate-200"
+        className="fixed bottom-4 left-4 z-40 flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 bg-slate-900/85 text-sm font-semibold text-slate-400 backdrop-blur transition-colors hover:border-slate-500 hover:text-slate-200"
       >
         !
       </button>
 
       {open && (
-        <div className="fixed bottom-16 right-4 z-40 w-[280px] rounded-xl border border-slate-800 bg-slate-900/95 p-4 shadow-2xl backdrop-blur">
+        <div className="fixed bottom-16 left-4 z-40 w-[280px] rounded-xl border border-slate-800 bg-slate-900/95 p-4 shadow-2xl backdrop-blur">
           <div className="mb-4">
             <h2 className="text-sm font-semibold text-slate-100">Настройки</h2>
             <p className="mt-0.5 text-[11px] text-slate-500">Специально для Александра Львовича</p>
