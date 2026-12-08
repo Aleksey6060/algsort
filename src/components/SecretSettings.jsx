@@ -147,7 +147,7 @@ export default function SecretSettings() {
     setStatus({ tone: 'info', text: 'Отправляем изменения в GitHub…' })
     try {
       await pushAppearance(token.trim(), message.trim() || 'Обновить оформление', settings)
-      setStatus({ tone: 'ok', text: 'Готово! Netlify пересоберёт сайт через ~1 минуту.' })
+      setStatus(null)
     } catch (error) {
       setStatus({ tone: 'error', text: error.message })
     } finally {
@@ -248,9 +248,7 @@ export default function SecretSettings() {
                   className={
                     status.tone === 'error'
                       ? 'mt-2 text-[11px] text-rose-400'
-                      : status.tone === 'ok'
-                        ? 'mt-2 text-[11px] text-emerald-400'
-                        : 'mt-2 text-[11px] text-slate-400'
+                      : 'mt-2 text-[11px] text-slate-400'
                   }
                 >
                   {status.text}
