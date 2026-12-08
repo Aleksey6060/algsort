@@ -169,8 +169,10 @@ export default function SecretSettings() {
       {open && (
         <div className="fixed bottom-16 left-4 z-40 max-h-[80vh] w-[300px] overflow-y-auto rounded-xl border border-slate-800 bg-slate-900/95 p-4 shadow-2xl backdrop-blur">
           <div className="mb-4">
-            <h2 className="text-sm font-semibold text-slate-100">Настройки</h2>
-            <p className="mt-0.5 text-[11px] text-slate-500">Специально для Александра Львовича</p>
+            <h2 className="text-2xl font-bold text-white">Настройки</h2>
+            <p className="mt-1 text-base font-semibold text-slate-300">
+              Специально для Александра Львовича
+            </p>
           </div>
 
           <div className="space-y-4">
@@ -228,7 +230,6 @@ export default function SecretSettings() {
                 type="password"
                 value={token}
                 autoComplete="off"
-                placeholder="Токен GitHub (вводится один раз)"
                 onChange={(event) => setToken(event.target.value)}
                 className="mb-2 w-full rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-2 text-xs text-slate-200 placeholder:text-slate-600 focus:border-slate-500 focus:outline-none"
               />
