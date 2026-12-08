@@ -5,7 +5,7 @@ import { cx } from './ui'
  * idle — обычный, compare — сравнение, swap — обмен, pivot — опорный, sorted — на своём месте.
  */
 const BAR_STATES = {
-  idle: { bar: 'bg-cyan-500/25 border-cyan-400/30', text: 'text-cyan-200/70' },
+  idle: { bar: 'accent-fill', text: 'accent-bar-text' },
   compare: {
     bar: 'bg-amber-400/85 border-amber-300 shadow-[0_0_18px_rgba(251,191,36,0.55)]',
     text: 'text-amber-100',

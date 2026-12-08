@@ -29,7 +29,7 @@ export function PanelHeader({ title, subtitle, right }) {
 
 export function Badge({ children, tone = 'cyan', className = '' }) {
   const tones = {
-    cyan: 'border-cyan-400/30 bg-cyan-400/10 text-cyan-300',
+    cyan: 'accent-badge',
     emerald: 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300',
     amber: 'border-amber-400/30 bg-amber-400/10 text-amber-300',
     slate: 'border-slate-700 bg-slate-800/60 text-slate-300',
@@ -48,8 +48,7 @@ export function Badge({ children, tone = 'cyan', className = '' }) {
 }
 
 const BUTTON_VARIANTS = {
-  primary:
-    'border-cyan-400/50 bg-cyan-400/10 text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/20',
+  primary: 'accent-btn',
   neutral: 'border-slate-700 bg-slate-800/60 text-slate-200 hover:border-slate-600 hover:bg-slate-700/60',
   amber: 'border-amber-400/50 bg-amber-400/10 text-amber-200 hover:bg-amber-400/20 hover:border-amber-300',
   danger: 'border-rose-500/40 bg-rose-500/10 text-rose-200 hover:bg-rose-500/20 hover:border-rose-400',
@@ -75,7 +74,7 @@ export function NeonButton({ children, icon: Icon, variant = 'neutral', classNam
 }
 
 const STAT_ACCENTS = {
-  cyan: 'border-cyan-400/25 bg-cyan-400/5 text-cyan-300',
+  cyan: 'accent-card',
   amber: 'border-amber-400/25 bg-amber-400/5 text-amber-300',
   fuchsia: 'border-fuchsia-400/25 bg-fuchsia-400/5 text-fuchsia-300',
   emerald: 'border-emerald-400/25 bg-emerald-400/5 text-emerald-300',
@@ -95,7 +94,7 @@ export function RangeControl({ label, value, min, max, step = 1, display, onChan
     <div>
       <div className="mb-2 flex items-center justify-between gap-3 text-xs">
         <span className="text-slate-400">{label}</span>
-        <span className="font-mono text-cyan-300">{display ?? value}</span>
+        <span className="accent-text font-mono">{display ?? value}</span>
       </div>
       <input
         type="range"

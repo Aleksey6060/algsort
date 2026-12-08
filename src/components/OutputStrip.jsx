@@ -46,7 +46,7 @@ export default function OutputStrip({ tree, frame, traversal }) {
                 index === 0
                   ? isStack
                     ? 'border-amber-400/60 bg-amber-400/10 text-amber-200'
-                    : 'border-cyan-400/50 bg-cyan-400/10 text-cyan-200'
+                    : 'accent-tab'
                   : 'border-slate-700 bg-slate-800/60 text-slate-300',
               )}
             >

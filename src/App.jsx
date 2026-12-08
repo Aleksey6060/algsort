@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import SecretSettings from './components/SecretSettings'
 import Sidebar, { AppHeader } from './components/Sidebar'
 import SortingView from './components/SortingView'
 import TreeView from './components/TreeView'
@@ -22,6 +23,7 @@ export default function App() {
           )}
         </main>
       </div>
+      <SecretSettings />
     </div>
   )
 }

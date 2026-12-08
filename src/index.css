@@ -7,6 +7,57 @@
 
 :root {
   color-scheme: dark;
+  /* Акцентный цвет приложения (rgb-триплет) и базовое скругление.
+     Меняются в панели настроек — к ним привязаны кнопки, вкладки и слайдеры. */
+  --accent-rgb: 34 211 238;
+  --radius: 12px;
+}
+
+/* Привязка скругления: значения масштабируются от --radius */
+.rounded-lg {
+  border-radius: calc(var(--radius) * 0.66);
+}
+.rounded-xl {
+  border-radius: var(--radius);
+}
+.rounded-2xl {
+  border-radius: calc(var(--radius) * 1.33);
+}
+
+/* Акцентные элементы — используют --accent-rgb */
+.accent-btn {
+  border-color: rgb(var(--accent-rgb) / 0.5);
+  background-color: rgb(var(--accent-rgb) / 0.12);
+  color: rgb(var(--accent-rgb));
+}
+.accent-btn:hover:not(:disabled) {
+  border-color: rgb(var(--accent-rgb) / 0.85);
+  background-color: rgb(var(--accent-rgb) / 0.22);
+}
+.accent-tab {
+  border-color: rgb(var(--accent-rgb) / 0.5);
+  background-color: rgb(var(--accent-rgb) / 0.12);
+  color: rgb(var(--accent-rgb));
+}
+.accent-text {
+  color: rgb(var(--accent-rgb));
+}
+.accent-badge {
+  border-color: rgb(var(--accent-rgb) / 0.3);
+  background-color: rgb(var(--accent-rgb) / 0.1);
+  color: rgb(var(--accent-rgb));
+}
+.accent-card {
+  border-color: rgb(var(--accent-rgb) / 0.25);
+  background-color: rgb(var(--accent-rgb) / 0.05);
+  color: rgb(var(--accent-rgb));
+}
+.accent-fill {
+  border-color: rgb(var(--accent-rgb) / 0.3);
+  background-color: rgb(var(--accent-rgb) / 0.25);
+}
+.accent-bar-text {
+  color: rgb(var(--accent-rgb) / 0.75);
 }
 
 html,
@@ -46,7 +97,7 @@ body {
   background-clip: content-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.6);
+  background: rgb(var(--accent-rgb) / 0.6);
   background-clip: content-box;
 }
 
@@ -67,9 +118,9 @@ input[type="range"]::-webkit-slider-thumb {
   width: 16px;
   height: 16px;
   border-radius: 9999px;
-  background: #22d3ee;
+  background: rgb(var(--accent-rgb));
   border: 2px solid #0a1220;
-  box-shadow: 0 0 10px rgba(34, 211, 238, 0.75);
+  box-shadow: 0 0 10px rgb(var(--accent-rgb) / 0.75);
   transition: transform 0.12s ease;
 }
 input[type="range"]::-webkit-slider-thumb:hover {
@@ -79,9 +130,9 @@ input[type="range"]::-moz-range-thumb {
   width: 14px;
   height: 14px;
   border-radius: 9999px;
-  background: #22d3ee;
+  background: rgb(var(--accent-rgb));
   border: 2px solid #0a1220;
-  box-shadow: 0 0 10px rgba(34, 211, 238, 0.75);
+  box-shadow: 0 0 10px rgb(var(--accent-rgb) / 0.75);
 }
 
 /* Анимации */

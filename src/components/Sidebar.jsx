@@ -46,7 +46,7 @@ export default function Sidebar({ active, onChange }) {
                     className={cx(
                       'whitespace-nowrap rounded-lg border px-3 py-2 text-sm font-medium text-left transition-colors duration-150 lg:mb-1 lg:w-full',
                       isActive
-                        ? 'border-cyan-400/50 bg-cyan-400/10 text-cyan-200'
+                        ? 'accent-tab'
                         : 'border-transparent text-slate-400 hover:border-slate-700 hover:bg-slate-800/60 hover:text-slate-200',
                     )}
                   >
