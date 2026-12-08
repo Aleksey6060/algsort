@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import appearance from '../appearance.json'
+import ColorWheel from './ColorWheel'
 
 /**
  * Скрытая панель настроек: меняет акцентный цвет и скругление элементов.
@@ -60,15 +61,6 @@ function rgbTripletToHex(rgb) {
   return `#${[r, g, b]
     .map((value) => Math.max(0, Math.min(255, value)).toString(16).padStart(2, '0'))
     .join('')}`
-}
-
-// «#22d3ee» → «34 211 238»
-function hexToRgbTriplet(hex) {
-  const clean = hex.replace('#', '')
-  const r = parseInt(clean.slice(0, 2), 16)
-  const g = parseInt(clean.slice(2, 4), 16)
-  const b = parseInt(clean.slice(4, 6), 16)
-  return `${r} ${g} ${b}`
 }
 
 async function githubRequest(url, token, options = {}) {
@@ -185,20 +177,17 @@ export default function SecretSettings() {
 
           <div className="space-y-4">
             <div>
-              <p className="mb-2 text-xs text-slate-400">Цвет кнопок</p>
-              <div className="flex items-center gap-3">
-                <input
-                  type="color"
-                  aria-label="Цвет кнопок"
-                  value={rgbTripletToHex(settings.rgb)}
-                  onChange={(event) =>
-                    setSettings((prev) => ({ ...prev, rgb: hexToRgbTriplet(event.target.value) }))
-                  }
-                  className="accent-picker"
-                />
+              <div className="mb-2 flex items-center justify-between">
+                <span className="text-xs text-slate-400">Цвет кнопок</span>
                 <span className="font-mono text-xs uppercase text-slate-400">
                   {rgbTripletToHex(settings.rgb)}
                 </span>
+              </div>
+              <div className="flex justify-center">
+                <ColorWheel
+                  value={settings.rgb}
+                  onChange={(rgb) => setSettings((prev) => ({ ...prev, rgb }))}
+                />
               </div>
             </div>
 

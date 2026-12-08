@@ -60,30 +60,6 @@
   color: rgb(var(--accent-rgb) / 0.75);
 }
 
-/* Круглый выборщик произвольного цвета */
-.accent-picker {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 1px solid #334155;
-  border-radius: 9999px;
-  background: transparent;
-  cursor: pointer;
-}
-.accent-picker::-webkit-color-swatch-wrapper {
-  padding: 0;
-}
-.accent-picker::-webkit-color-swatch {
-  border: none;
-  border-radius: 9999px;
-}
-.accent-picker::-moz-color-swatch {
-  border: none;
-  border-radius: 9999px;
-}
-
 html,
 body,
 #root {
